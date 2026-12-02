@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Available Courses - UniTrack</title>
+    <link rel="stylesheet" th:href="@{/css/unitrack.css}">
+</head>
+<body>
+<div class="sidebar">
+    <div class="brand">UniTrack</div>
+    <a href="/dashboard">Dashboard</a>
+    <a href="/courses" class="active">Available Courses</a>
+    <a href="/courses/my-courses">My Courses</a>
+    <a href="/logout">Logout</a>
+</div>
+<div class="main">
+    <div class="topbar">
+        <h3>Available Courses</h3>
+        <span th:text="${student.name}">Student</span>
+    </div>
+    <div class="content">
+        <div class="alert alert-success" th:if="${successMessage}" th:text="${successMessage}"></div>
+        <div class="alert alert-danger" th:if="${errorMessage}" th:text="${errorMessage}"></div>
+
+        <div class="card">
+            <table style="width:100%; border-collapse: collapse; margin-top: 10px;">
+                <tr style="background: #f1f5f9; text-align: left;">
+                    <th style="padding: 10px; border-bottom: 1px solid #ddd;">Code</th>
+                    <th style="padding: 10px; border-bottom: 1px solid #ddd;">Course Name</th>
+                    <th style="padding: 10px; border-bottom: 1px solid #ddd;">Seats</th>
+                    <th style="padding: 10px; border-bottom: 1px solid #ddd;">Action</th>
+                </tr>
+                <tr th:each="c : ${courses}">
+                    <td style="padding: 10px;" th:text="${c.courseCode}"></td>
+                    <td style="padding: 10px;" th:text="${c.courseName}"></td>
+                    <td style="padding: 10px;">
+                        <span th:text="${c.capacity - c.enrolledCount}"></span> / <span th:text="${c.capacity}"></span>
+                    </td>
+                    <td style="padding: 10px;">
+                        <form th:action="@{/courses/enroll/{id}(id=${c.id})}" method="post" style="display:inline;">
+                            <button type="submit" class="btn" style="padding: 6px 12px; font-size: 13px;">Enroll</button>
+                        </form>
+                    </td>
+                </tr>
+            </table>
+        </div>
+    </div>
+</div>
+</body>
+</html>

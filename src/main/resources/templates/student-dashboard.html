@@ -9,6 +9,8 @@
 <div class="sidebar">
     <div class="brand">UniTrack</div>
     <a href="/dashboard" class="active">Dashboard</a>
+    <a href="/courses">Available Courses</a>
+    <a href="/courses/my-courses">My Courses</a>
     <a href="/logout">Logout</a>
 </div>
 <div class="main">
@@ -23,7 +25,11 @@
             <p>Department: <strong th:text="${student.department}"></strong></p>
             <p>Batch: <strong th:text="${student.batch}"></strong></p>
             <br>
-            <p>Course enrollment features will be available on Day 3.</p>
+
+            <!-- NOTUN BUTTON ADD KORA HOLO -->
+            <a href="/courses" class="btn" style="margin-right: 10px;">View Available Courses</a>
+            <a href="/courses/my-courses" class="btn">View My Courses</a>
+
         </div>
     </div>
 </div>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>My Courses - UniTrack</title>
+    <link rel="stylesheet" th:href="@{/css/unitrack.css}">
+</head>
+<body>
+<div class="sidebar">
+    <div class="brand">UniTrack</div>
+    <a href="/dashboard">Dashboard</a>
+    <a href="/courses">Available Courses</a>
+    <a href="/courses/my-courses" class="active">My Courses</a>
+    <a href="/logout">Logout</a>
+</div>
+<div class="main">
+    <div class="topbar">
+        <h3>My Enrolled Courses</h3>
+        <span th:text="${student.name}">Student</span>
+    </div>
+    <div class="content">
+        <div class="card">
+            <h2>Your Courses</h2>
+            <ul style="list-style-type: none; padding: 0;">
+                <!-- Ekhane list ta loop hocche -->
+                <li th:each="e : ${enrollments}" style="padding: 15px; border-bottom: 1px solid #eee;">
+                    <strong th:text="${e.course.courseCode}">CODE</strong> -
+                    <span th:text="${e.course.courseName}">NAME</span>
+                </li>
+                <li th:if="${#lists.isEmpty(enrollments)}">You have not enrolled in any courses yet.</li>
+            </ul>
+            <br>
+            <a href="/courses" class="btn">Browse Courses</a>
+        </div>
+    </div>
+</div>
+</body>
+</html>
