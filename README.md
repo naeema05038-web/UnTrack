@@ -73,13 +73,13 @@ This project was developed as part of the UniTrack Academic Management System.
 
 text
 
----
+How to Add This File:
+In IntelliJ, Right-click on the root folder of your project (the very top).
 
-### Kivabe Add Korbe:
-1. IntelliJ te project er ekdom upore (root folder e) Right-Click koro.
-2. **New -> File** e click koro.
-3. Name dao: `README.md` (exact ei nam, `.txt` lagbe na).
-4. Code ta paste koro ar save koro.
-5. Ekhon GitHub e push koro (`Ctrl + Shift + K`).
+Click New -> File.
 
-Eta thakle teacher GitHub e dhuklei prothome ei page ta dekhbe, ar tomar project er features, technology, ar testing shob ek jaygay dekhte parbe. Marks e khub bhalo asbe! 🚀
+Name it: README.md (exact name, do not add .txt).
+
+Paste the code and save it.
+
+Now push to GitHub (Ctrl + Shift + K).
