@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Register - UniTrack</title>
+    <link rel="stylesheet" th:href="@{/css/unitrack.css}">
+</head>
+<body>
+<div class="auth-wrapper">
+    <div class="auth-brand">
+        <h1>UniTrack</h1>
+        <p>University Course Registration and Academic Management System.</p>
+    </div>
+    <div class="auth-panel">
+        <div class="auth-card">
+            <h2>Create student account</h2>
+            <p class="subtitle">Fill in your details to register.</p>
+            <div class="alert alert-danger" th:if="${errorMessage}" th:text="${errorMessage}"></div>
+            <form th:action="@{/register}" th:object="${form}" method="post" novalidate>
+                <div class="form-group">
+                    <label for="studentId">Student ID</label>
+                    <input type="text" id="studentId" th:field="*{studentId}" placeholder="STU-001">
+                    <div class="field-error" th:if="${#fields.hasErrors('studentId')}" th:errors="*{studentId}"></div>
+                </div>
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" th:field="*{name}">
+                    <div class="field-error" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></div>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" th:field="*{email}">
+                    <div class="field-error" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></div>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" th:field="*{password}">
+                    <div class="field-error" th:if="${#fields.hasErrors('password')}" th:errors="*{password}"></div>
+                </div>
+                <div class="form-group">
+                    <label for="department">Department</label>
+                    <input type="text" id="department" th:field="*{department}" placeholder="Software Engineering">
+                    <div class="field-error" th:if="${#fields.hasErrors('department')}" th:errors="*{department}"></div>
+                </div>
+                <div class="form-group">
+                    <label for="batch">Batch</label>
+                    <input type="text" id="batch" th:field="*{batch}" placeholder="Batch">
+                    <div class="field-error" th:if="${#fields.hasErrors('batch')}" th:errors="*{batch}"></div>
+                </div>
+                <button type="submit" class="btn btn-block">Register</button>
+            </form>
+            <div class="auth-footer">Already have an account? <a th:href="@{/login}">Login</a></div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

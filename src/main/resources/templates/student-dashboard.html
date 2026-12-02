@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard - UniTrack</title>
+    <link rel="stylesheet" th:href="@{/css/unitrack.css}">
+</head>
+<body>
+<div class="sidebar">
+    <div class="brand">UniTrack</div>
+    <a href="/dashboard" class="active">Dashboard</a>
+    <a href="/logout">Logout</a>
+</div>
+<div class="main">
+    <div class="topbar">
+        <h3>Student Dashboard</h3>
+        <span th:text="${student.name}">Student Name</span>
+    </div>
+    <div class="content">
+        <div class="card">
+            <h2>Welcome, <span th:text="${student.name}"></span>!</h2>
+            <p>Your Student ID: <strong th:text="${student.studentId}"></strong></p>
+            <p>Department: <strong th:text="${student.department}"></strong></p>
+            <p>Batch: <strong th:text="${student.batch}"></strong></p>
+            <br>
+            <p>Course enrollment features will be available on Day 3.</p>
+        </div>
+    </div>
+</div>
+</body>
+</html>
