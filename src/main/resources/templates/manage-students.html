@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Manage Students')}"></head>
+<body>
+<aside th:replace="~{fragments/layout :: sidebar('students')}"></aside>
+<div class="main">
+  <header th:replace="~{fragments/layout :: topbar('Manage Students')}"></header>
+  <main class="content">
+    <div class="alert alert-info">Sample student data is shown for now. It is replaced by the real student records after both modules are integrated.</div>
+    <div class="card">
+      <div class="page-head">
+        <div><h2>Registered students</h2><p>Student registration and editing are handled in the Student module.</p></div>
+        <input class="search" type="search" placeholder="Search students" data-filter="#studentTable" aria-label="Search students">
+      </div>
+      <div class="table-wrap">
+        <table id="studentTable">
+          <thead><tr><th>Student ID</th><th>Name</th><th>Email</th><th>Department</th><th>Batch</th></tr></thead>
+          <tbody>
+            <tr data-row th:each="s : ${students}">
+              <td th:text="${s.studentId}">ID</td>
+              <td th:text="${s.name}">Name</td>
+              <td th:text="${s.email}">Email</td>
+              <td th:text="${s.department}">Dept</td>
+              <td th:text="${s.batch}">Batch</td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(students)}"><td colspan="5" class="empty">No students registered yet.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+</div>
+<script th:src="@{/js/app.js}"></script>
+</body>
+</html>

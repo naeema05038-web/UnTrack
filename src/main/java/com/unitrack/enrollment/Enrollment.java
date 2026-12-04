@@ -1,5 +1,6 @@
 package com.unitrack.enrollment;
 
+import com.unitrack.course.Course;
 import com.unitrack.student.Student;
 import jakarta.persistence.*;
 
@@ -20,6 +21,10 @@ public class Enrollment {
     @JoinColumn(name = "course_id", nullable = false)
     private Course course;
 
+    // added at merge: agreed schema column enrollments.status
+    @Column(name = "status", length = 30)
+    private String status = "ENROLLED";
+
     public Enrollment() {}
 
     public Enrollment(Student student, Course course) {
@@ -30,4 +35,6 @@ public class Enrollment {
     public Long getId() { return id; }
     public Student getStudent() { return student; }
     public Course getCourse() { return course; }
+    public String getStatus() { return status; }
+    public void setStatus(String status) { this.status = status; }
 }

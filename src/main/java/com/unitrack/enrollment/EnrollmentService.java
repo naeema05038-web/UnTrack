@@ -1,5 +1,7 @@
 package com.unitrack.enrollment;
 
+import com.unitrack.course.Course;
+import com.unitrack.course.CourseRepository;
 import com.unitrack.student.Student;
 import com.unitrack.student.StudentRepository;
 import org.springframework.stereotype.Service;

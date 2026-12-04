@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Dashboard')}"></head>
+<body>
+<aside th:replace="~{fragments/layout :: sidebar('dashboard')}"></aside>
+<div class="main">
+  <header th:replace="~{fragments/layout :: topbar('Dashboard')}"></header>
+  <main class="content">
+    <div th:replace="~{fragments/layout :: alerts}"></div>
+
+    <section class="grid grid-4">
+      <div class="card stat"><span class="label">Total students</span><span class="value" th:text="${totalStudents}">0</span></div>
+      <div class="card stat"><span class="label">Total courses</span><span class="value" th:text="${totalCourses}">0</span></div>
+      <div class="card stat"><span class="label">Total enrollments</span><span class="value" th:text="${totalEnrollments}">0</span></div>
+      <div class="card stat"><span class="label">Published results</span><span class="value" th:text="${totalResults}">0</span></div>
+    </section>
+
+    <section class="card" style="margin-top:20px">
+      <h2>Quick actions</h2>
+      <p class="sub">Jump to the most common tasks.</p>
+      <div class="quick">
+        <a class="btn btn-primary" th:href="@{/admin/courses/new}">Add course</a>
+        <a class="btn btn-outline" th:href="@{/admin/results}">Enter results</a>
+        <a class="btn btn-outline" th:href="@{/admin/students}">View students</a>
+        <a class="btn btn-outline" th:href="@{/admin/gpa}">Check GPA / CGPA</a>
+      </div>
+    </section>
+
+    <section class="grid grid-2" style="margin-top:20px">
+      <div class="card">
+        <h2>Recent results</h2>
+        <p class="sub">Latest five results entered.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Student</th><th>Course</th><th>Marks</th><th>Grade</th></tr></thead>
+            <tbody>
+              <tr th:each="r : ${recentResults}">
+                <td th:text="${r.studentName}">Name</td>
+                <td th:text="${r.courseCode}">CSE101</td>
+                <td th:text="${r.marks}">0</td>
+                <td><span class="badge" th:classappend="${r.gradePoint != null and r.gradePoint > 0} ? 'badge-success' : 'badge-danger'" th:text="${r.grade}">A</span></td>
+              </tr>
+              <tr th:if="${#lists.isEmpty(recentResults)}"><td colspan="4" class="empty">No results yet. Enter the first result from Manage Results.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Recently added courses</h2>
+        <p class="sub">Latest five courses.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Code</th><th>Name</th><th>Credit</th><th>Seats</th></tr></thead>
+            <tbody>
+              <tr th:each="c : ${recentCourses}">
+                <td th:text="${c.courseCode}">CSE101</td>
+                <td th:text="${c.courseName}">Name</td>
+                <td th:text="${c.credit}">3</td>
+                <td th:text="${c.capacity}">40</td>
+              </tr>
+              <tr th:if="${#lists.isEmpty(recentCourses)}"><td colspan="4" class="empty">No courses yet. Add your first course.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+<script th:src="@{/js/app.js}"></script>
+</body>
+</html>

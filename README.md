@@ -1,85 +1,29 @@
-# UniTrack - Student Management Module
+# UniTrack: University Course Registration and Academic Management System
 
-UniTrack is a University Course Registration and Academic Management System. This repository contains the **Student Module (Member 1)** developed as an independent project using **Spring Boot**.
+Java 17, Spring Boot 4.0.10, Maven, MySQL, Spring Data JPA, Thymeleaf, JUnit 5, Mockito. Package `com.unitrack`, database `unitrack_db`.
 
-## 🚀 Features Implemented
-1. **Student Registration & Login:** Secure password hashing using BCrypt.
-2. **Student Dashboard:** Personalized dashboard for logged-in users.
-3. **Course Management:** View available courses and search.
-4. **Course Enrollment:** Students can enroll in courses.
-5. **Duplicate Prevention:** Students cannot enroll in the same course twice.
-6. **Capacity Validation:** Courses cannot be overbooked (seat limit check).
-7. **My Courses:** View the list of enrolled courses.
-8. **Logout:** Secure session invalidation.
+## Modules
+- **Student (Member 1):** registration, login/logout, dashboard, browse courses, enroll (duplicate and capacity checks), My Courses.
+- **Admin & Academic (Member 2):** admin login/logout, dashboard, student list, course CRUD, results with marks validation, grades, GPA/CGPA.
 
-## 🛠️ Technology Stack
-*   **Backend:** Java 17, Spring Boot 3.3.5 (Spring Web, Spring Data JPA, Spring Security Crypto)
-*   **Frontend:** Thymeleaf, HTML5, CSS3
-*   **Database:** MySQL (XAMPP / MariaDB compatible)
-*   **Testing:** JUnit 5, Mockito, MockMvc, H2 Database (for repository tests)
+## Run
+1. Start MySQL (XAMPP) and create the database: `CREATE DATABASE unitrack_db;`
+2. Check `src/main/resources/application.properties` (XAMPP default: user `root`, empty password). Never commit a real password.
+3. Run `UniTrackApplication` in IntelliJ, open http://localhost:8080
+   - Students: http://localhost:8080/login (register first)
+   - Admin: http://localhost:8080/admin/login, user `admin`, password `admin123` (created on first start, stored hashed)
+4. Run tests: IntelliJ > right-click `src/test/java` > Run All Tests.
 
-## 📁 Project Structure
-```text
-src/
-├── main/
-│   ├── java/com/unitrack/
-│   │   ├── config/          # Password configuration
-│   │   ├── dto/             # Data Transfer Objects
-│   │   ├── exception/       # Global Exception Handler
-│   │   ├── student/         # Student Entity, Repo, Service, Controllers
-│   │   └── enrollment/      # Course & Enrollment Entity, Repo, Service, Controllers
-│   └── resources/
-│       ├── templates/       # HTML files (Thymeleaf)
-│       └── static/css/      # CSS styling
-└── test/
-    └── java/com/unitrack/   # Unit, Integration, and Validation Tests
+## Pages
+| Student | Admin |
+|---|---|
+| /login, /register, /dashboard, /courses, /courses/my-courses | /admin/login, /admin/dashboard, /admin/students, /admin/courses (+ /new, /{id}/edit), /admin/results, /admin/gpa |
 
-⚙️ How to Run
-Start XAMPP and make sure MySQL is running (Green).
+## Documents
+API_CONTRACT.md, DATABASE_SCHEMA.md, INTEGRATION_NOTES.md, TEST_CASES.md
 
-Open phpMyAdmin and create a database named unitrack_db.
+## Grading scale
+`GradeScale.java` uses a standard 4.00 scale (A+ = 80-100 = 4.00 ... F below 40). It is kept in one file so it is easy to change.
 
-Run the SQL command to insert default courses (or let Hibernate create the tables first, then insert).
-
-Update src/main/resources/application.properties if your XAMPP port or password is different.
-
-Open the project in IntelliJ IDEA.
-
-Run UniTrackApplication.java.
-
-Open browser and go to http://localhost:8080.
-
-🧪 Testing
-This project follows Industry-Standard Testing practices:
-
-Unit Testing: StudentServiceTest.java (Mockito)
-
-Integration Testing: StudentApiControllerTest.java (MockMvc)
-
-Repository Testing: StudentRepositoryTest.java (@DataJpaTest)
-
-Validation Testing: StudentValidationTest.java (Boundary Value Analysis)
-
-Enrollment Testing: EnrollmentServiceTest.java (Mockito)
-
-For detailed test cases, see TEST_CASES.md.
-
-👨‍💻 Developer
-Member 1
-Course: Software Engineering
-UniTrack Team Project
-
-This project was developed as part of the UniTrack Academic Management System.
-
-text
-
-How to Add This File:
-In IntelliJ, Right-click on the root folder of your project (the very top).
-
-Click New -> File.
-
-Name it: README.md (exact name, do not add .txt).
-
-Paste the code and save it.
-
-Now push to GitHub (Ctrl + Shift + K).
+## Team
+Member 1: Student module. Member 2: Admin & Academic module.

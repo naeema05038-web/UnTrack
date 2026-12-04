@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('GPA / CGPA')}"></head>
+<body>
+<aside th:replace="~{fragments/layout :: sidebar('gpa')}"></aside>
+<div class="main">
+  <header th:replace="~{fragments/layout :: topbar('GPA / CGPA')}"></header>
+  <main class="content">
+    <div th:replace="~{fragments/layout :: alerts}"></div>
+
+    <div class="card">
+      <h2>Select a student</h2>
+      <p class="sub">GPA uses all results. CGPA uses completed (passed) courses only. Both are credit-weighted.</p>
+      <form th:action="@{/admin/gpa}" method="get" class="toolbar">
+        <select name="studentId" style="max-width:380px" aria-label="Student">
+          <option value="">Select student</option>
+          <option th:each="s : ${students}" th:value="${s.id}" th:selected="${s.id == selectedId}"
+                  th:text="${s.studentId + ' - ' + s.name}"></option>
+        </select>
+        <button type="submit" class="btn btn-primary">Calculate</button>
+      </form>
+    </div>
+
+    <th:block th:if="${student != null}">
+      <section class="grid grid-2" style="margin-top:20px">
+        <div class="card stat"><span class="label">GPA</span>
+          <span class="value" th:text="${#numbers.formatDecimal(gpa, 1, 2)}">0.00</span>
+          <span class="note" th:text="${'Total credits counted: ' + gpaCredits}">credits</span></div>
+        <div class="card stat"><span class="label">CGPA</span>
+          <span class="value" th:text="${#numbers.formatDecimal(cgpa, 1, 2)}">0.00</span>
+          <span class="note" th:text="${'Completed credits: ' + cgpaCredits}">credits</span></div>
+      </section>
+
+      <div class="card" style="margin-top:20px">
+        <h2 th:text="${student.name + ' (' + student.studentId + ')'}">Student</h2>
+        <p class="sub">Results used in the calculation.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Course</th><th>Credit</th><th>Marks</th><th>Grade</th><th>Grade point</th></tr></thead>
+            <tbody>
+              <tr th:each="r : ${rows}">
+                <td th:text="${r.courseCode + ' - ' + r.courseName}">Course</td>
+                <td th:text="${r.credit}">3</td>
+                <td th:text="${r.marks}">0</td>
+                <td><span class="badge" th:classappend="${r.gradePoint != null and r.gradePoint > 0} ? 'badge-success' : 'badge-danger'" th:text="${r.grade}">A</span></td>
+                <td th:text="${#numbers.formatDecimal(r.gradePoint, 1, 2)}">0.00</td>
+              </tr>
+              <tr th:if="${#lists.isEmpty(rows)}"><td colspan="5" class="empty">No results for this student yet.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </th:block>
+  </main>
+</div>
+<script th:src="@{/js/app.js}"></script>
+</body>
+</html>
