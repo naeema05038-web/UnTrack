@@ -1,6 +1,18 @@
 # UniTrack: University Course Registration and Academic Management System
 
 Java 17, Spring Boot 4.0.10, Maven, MySQL, Spring Data JPA, Thymeleaf, JUnit 5, Mockito. Package `com.unitrack`, database `unitrack_db`.
+## Screenshots
+
+### Admin
+| Login | Dashboard |
+|---|---|
+| ![Admin Login](screenshots/admin_login.png) | ![Admin Dashboard](screenshots/admin_dashboard.png) |
+
+### Student
+| Login | Dashboard |
+|---|---|
+| ![Student Login](screenshots/STUDENT_LOGIN.png) | ![Student Dashboard](screenshots/stu_dashboard.png) |
+
 
 ## Modules
 - **Student (Member 1):** registration, login/logout, dashboard, browse courses, enroll (duplicate and capacity checks), My Courses.
